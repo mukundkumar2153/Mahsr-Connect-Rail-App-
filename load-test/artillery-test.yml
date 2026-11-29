@@ -1,0 +1,45 @@
+config:
+  target: "http://localhost:5000"
+  phases:
+    - duration: 30
+      arrivalRate: 20
+      name: "Warm-up phase"
+    - duration: 60
+      arrivalRate: 100
+      rampTo: 1000
+      name: "Peak rush simulation (1000 concurrent passengers)"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Passenger Search to Seat Booking Flow"
+    flow:
+      - get:
+          url: "/api/journey/search?from=bkc&to=ahmedabad&date=2026-11-29"
+      - think: 1
+      - get:
+          url: "/api/journey/seats/tr-201-c4?date=2026-11-29"
+      - think: 1
+      - post:
+          url: "/api/booking/lock-seat"
+          json:
+            seatId: "tr-201-c4-{{ $randomNumber(1, 40) }}A"
+            journeyDate: "2026-11-29"
+            userId: "artillery-user-{{ $randomNumber(1, 10000) }}"
+      - think: 1
+      - post:
+          url: "/api/booking/confirm"
+          json:
+            userId: "artillery-user-{{ $randomNumber(1, 10000) }}"
+            passengerName: "Artillery High-Speed Passenger"
+            trainId: "tr-201"
+            fromStationId: "bkc"
+            toStationId: "ahmedabad"
+            journeyDate: "2026-11-29"
+            coachNumber: "C4"
+            seatNumbers: ["{{ $randomNumber(1, 40) }}A"]
+            fareBase: 1550
+            fareTax: 77.5
+            totalFare: 1627.5
+            idempotencyKey: "idem-artillery-{{ $randomNumber(1, 1000000) }}"

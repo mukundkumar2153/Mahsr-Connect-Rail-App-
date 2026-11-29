@@ -1,0 +1,26 @@
+{
+  "name": "mahsr-connect-monorepo",
+  "version": "1.0.0",
+  "description": "MAHSR Connect - Integrated Digital Passenger Platform for Mumbai-Ahmedabad High-Speed Rail",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "simulator": "node simulator/train-simulator.js",
+    "dev": "node start-dev.js",
+    "seed": "cd server && npm run seed",
+    "test:load": "node load-test/run-benchmark.js"
+  },
+  "keywords": [
+    "mahsr",
+    "bullet-train",
+    "high-speed-rail",
+    "shinkansen",
+    "mumbai-ahmedabad",
+    "nhsrcl",
+    "hackathon-2026"
+  ],
+  "author": "NavUtkarsh x Leo 2026",
+  "license": "MIT"
+}
